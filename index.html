@@ -1,23 +1,759 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <!-- 구조화 데이터 (JSON-LD) - 네이버 AI 탭 및 크롤러 LLM 최적화 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://camaro.reliabledone.com/chevrolet-camaro-price#webpage",
+        "url": "https://camaro.reliabledone.com/chevrolet-camaro-price",
+        "name": "쉐보레 카마로 가격 및 연식별 유지비 종합 가이드 - 2026년 기준 시세표",
+        "description": "쉐보레 카마로(Camaro) 모델별 신차 가격 및 2026년 최신 중고차 시세, 세금, 유지비, 다이렉트 견적 비교를 상세하게 제공합니다.",
+        "breadcrumb": {
+          "@id": "https://camaro.reliabledone.com/chevrolet-camaro-price#breadcrumb"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "쉐보레 카마로 SS (Chevrolet Camaro SS)",
+        "image": [
+          "https://images.unsplash.com/photo-1611245329358-580bef54418c?auto=format&fit=crop&w=800&q=80"
+        ],
+        "description": "대배기량 6.2L V8 엔진을 탑재한 아메리칸 머슬카의 상징, 쉐보레 카마로 SS의 가격 및 유지비 정보입니다.",
+        "brand": {
+          "@type": "Brand",
+          "name": "쉐보레 (Chevrolet)"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KRW",
+          "lowPrice": "20000000",
+          "highPrice": "55000000",
+          "offerCount": "120"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026년 기준 쉐보레 카마로 SS 중고 가격 평균 시세는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "카마로 SS 6세대 중고 시세는 차량의 연식, 주행거리, 사고 유무에 따라 대략 2,500만 원에서 4,500만 원 선에서 형성되어 있습니다. 자세한 시세표는 본문 비교 테이블을 참고해 주시기 바랍니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "6.2리터 대배기량 카마로의 연간 자동차세는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "비영업용 승용차 기준으로 6,162cc 엔진을 탑재한 카마로 SS의 연간 자동차세는 교육세를 포함하여 총 1,602,120원입니다. 연납 할인을 활용하면 비용을 절감할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --secondary: #0f172a;
+      --accent: #3b82f6;
+      --accent-warm: #f59e0b;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --text-dark: #0f172a;
+      --border-color: #e2e8f0;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: #93c5fd;
+      font-weight: 400;
+      max-width: 800px;
+    }
+
+    nav {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav a:hover {
+      background: #ffffff;
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 45px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-color);
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 25px;
+      border-bottom: 3px solid var(--primary-light);
+      padding-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    strong {
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--primary-light);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+
+    .card h4 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 30px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    td {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .link-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 35px 0;
+    }
+
+    .link-box p {
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-item {
+      display: inline-flex;
+      align-items: center;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .link-item:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* 실시간 계산기 스타일 */
+    .calculator-wrapper {
+      background: #fdfdfd;
+      border: 2px solid var(--primary-light);
+      padding: 35px;
+      border-radius: 20px;
+      margin-top: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .calc-btn {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .calc-btn:hover {
+      background: var(--primary);
+    }
+
+    .calc-results {
+      margin-top: 30px;
+      background: var(--primary-light);
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.1);
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .result-row.total {
+      border-top: 2px solid rgba(30, 58, 138, 0.2);
+      padding-top: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    /* FAQ 스타일 */
+    .faq-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 25px;
+      background: #fafbfd;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .faq-answer {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    /* 문의 폼 */
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-form .full-width {
+      grid-column: span 2;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      header {
+        padding: 30px 20px;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+      section {
+        padding: 25px;
+      }
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+      .contact-form .full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>쉐보레 카마로 가격 및 연식별 유지비 종합 가이드</h1>
+      <p>본 사이트는 쉐보레 카마로의 신차 출고가부터 2026년 기준 최신 중고차 시세표, 그리고 6.2리터 V8 엔진의 세금 및 다이렉트 보험료까지 정밀 분석하여 예비 구매자들에게 정직한 가이드를 제공합니다.</p>
+      <nav>
+        <a href="#intro-section">카마로의 역사와 가치</a>
+        <a href="#price-section">모델별 상세 가격표</a>
+        <a href="#maintenance-section">연간 유지비 정밀 분석</a>
+        <a href="#calculator-section">유지비 실시간 계산기</a>
+        <a href="#community-section">커뮤니티 및 시장 반응</a>
+        <a href="#tips-section">가성비 구매 및 가입 팁</a>
+        <a href="#faq-section">자주 묻는 질문 FAQ</a>
+        <a href="#consult-section">금융 컨설팅 및 상담 신청</a>
+      </nav>
+    </header>
+
+    <section id="intro-section">
+      <h2>쉐보레 카마로, 아메리칸 머슬카의 상징이자 독보적인 존재</h2>
+      <p>제너럴 모터스 산하 쉐보레 브랜드의 대표적인 스포츠카이자 포니카인 <strong>쉐보레 카마로</strong>는 전 세계 수많은 자동차 매니아들에게 깊은 영감을 준 모델입니다. 특히 대한민국 시장에서는 6세대 카마로 출시 당시, 대배기량 자연흡기 감성을 자극하는 카마로 SS 모델이 엄청난 가성비로 큰 반향을 일으켰습니다. 6.2리터 V8 엔진이 뿜어내는 강력한 출력에도 불구하고, 당시 수입차 시장에서 찾아보기 힘든 합리적인 출고 금액 정책 덕분에 수많은 드라이버들의 가슴을 뛰게 만들었습니다.</p>
+      <p>현재 글로벌 자동차 시장의 전동화 흐름에 따라 쉐보레 카마로는 공식적으로 단종 단계를 거쳤으나, 그 희소 가치와 독창적인 아메리칸 머슬 사운드 덕분에 중고차 거래 플랫폼 및 온라인 자동차 동호회 채널인 보배드림, 디시인사이드, 펨코(에펨코리아) 등에서 여전히 높은 거래량을 유지하고 있습니다. 본문에서는 5세대 카마로부터 최신 6세대 페이스리프트 모델인 더 뉴 카마로 SS까지, 세부 모델들의 가격 형성과 운용 시 발생하는 고정 지출 항목들을 심도 있게 짚어보겠습니다.</p>
+    </section>
+
+    <section id="price-section">
+      <h2>쉐보레 카마로 연식 및 모델별 가격 정보</h2>
+      <p>국내 유통된 카마로 모델들의 실제 거래 지표와 중고 시장 시세를 기반으로 작성된 공식 시세표입니다. 2026년 현재 기준으로 차량의 상태, 사고 유무, 튜닝 여부에 따라 다소 편차가 존재할 수 있으나, 평균적인 시장 시세의 흐름은 아래와 같이 균형감 있게 유지되고 있습니다.</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>구분 및 모델명</th>
+            <th>엔진 규격</th>
+            <th>출시 시기</th>
+            <th>신차 출고 가격 (평균)</th>
+            <th>2026 중고 거래 시세</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>쉐보레 올 뉴 카마로 SS</td>
+            <td>6.2L V8 가솔린</td>
+            <td>2016년 ~ 2018년</td>
+            <td>50,270,000 원 ~ 51,060,000 원</td>
+            <td>23,500,000 원 ~ 31,000,000 원</td>
+          </tr>
+          <tr>
+            <td>쉐보레 더 뉴 카마로 SS (페이스리프트)</td>
+            <td>6.2L V8 가솔린</td>
+            <td>2019년 ~ 2021년</td>
+            <td>54,500,000 원 ~ 55,070,000 원</td>
+            <td>33,000,000 원 ~ 42,500,000 원</td>
+          </tr>
+          <tr>
+            <td>쉐보레 더 뉴 카마로 SS 최종 연식</td>
+            <td>6.2L V8 가솔린</td>
+            <td>2022년 ~ 2024년</td>
+            <td>55,070,000 원</td>
+            <td>43,000,000 원 ~ 49,500,000 원</td>
+          </tr>
+          <tr>
+            <td>쉐보레 카마로 3.6 V6 (5세대)</td>
+            <td>3.6L V6 가솔린</td>
+            <td>2011년 ~ 2015년</td>
+            <td>42,790,000 원 ~ 47,000,000 원</td>
+            <td>9,500,000 원 ~ 16,000,000 원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>표를 통해 알 수 있듯이, 6세대 모델인 올 뉴 카마로 SS와 더 뉴 카마로 SS는 우수한 마그네틱 라이드 컨트롤 서스펜션과 고출력 트랜스미션을 장착하여 시간이 흘렀음에도 높은 시세 방어율을 보여줍니다. 반면, 과거 수입되었던 5세대 3.6 V6 가솔린 모델은 감가상각이 상당히 진행되어 입문용 스포츠카를 찾는 젊은 층에게 저렴한곳 혹은 싼곳 위주로 중고 매수 문의가 활발히 이어지고 있는 추세입니다.</p>
+
+      <div class="link-box">
+        <p>상세 정보 제공 및 신뢰할 수 있는 공식 참고 사이트 정보</p>
+        <div class="link-list">
+          <a href="https://directrchecka.koreahankang.com" class="link-item" target="_blank" rel="noopener noreferrer">카마로 유지비 및 세금 실시간 계산기 공식 채널</a>
+          <a href="https://namu.wiki/w/%EC%89%B0%EB%B3%B4%EB%A0%88%20%EC%B9%B4%EB%A7%88%EB%A1%9C" class="link-item" target="_blank" rel="noopener noreferrer">나무위키 쉐보레 카마로 상세 역사 및 모델별 변천사</a>
+          <a href="https://www.chevrolet.co.kr" class="link-item" target="_blank" rel="noopener noreferrer">쉐보레 코리아 공식 웹사이트 브랜드 연혁</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="maintenance-section">
+      <h2>연간 세금과 유류비 등 필수 유지 지출 항목 정밀 분석</h2>
+      <p>아메리칸 머슬카는 저렴한 차량 초기 구매 가격에 비해 소유 및 유지 단계에서 소비되는 비용이 상대적으로 높은 편입니다. 이를 두고 많은 실소유주들이 커뮤니티에서 싸면서도 비싼 차라는 평가를 하기도 합니다. 가장 결정적인 요인은 배기량 비례 방식으로 부과되는 국내의 자동차세 체계입니다.</p>
+
+      <div class="grid-container">
+        <div class="card">
+          <h4>배기량 기준 자동차세</h4>
+          <p>카마로 SS의 심장인 V8 자연흡기 엔진은 실제 배기량이 <strong>6,162cc</strong>에 달합니다. 현행법상 비영업용 승용자동차의 세액인 cc당 200원을 적용하면, 교육세 30%를 합산한 순수 연간 자동차세는 정확히 <strong>1,602,120원</strong>이 청구됩니다. 중형 가솔린 차량 세금의 평균치와 비교해 보았을 때 약 3배 이상 높은 수준입니다.</p>
+        </div>
+        <div class="card">
+          <h4>복합 연비와 유류비</h4>
+          <p>공인 연비는 리터당 <strong>7.4km</strong>로, 가다 서다를 반복하는 도심지 주행 위주라면 실연비는 리터당 5km 내외까지 하락할 수 있습니다. 또한, 엔진 노킹 방지와 고성능 유지를 위해 고급 휘발유 주유가 필수적으로 요구되므로, 연간 15,000km 주행 기준 예상 유류비는 약 350만 원에서 400만 원 선에 다다르게 됩니다.</p>
+        </div>
+        <div class="card">
+          <h4>수입 스포츠카 할증 보험료</h4>
+          <p>국산 준중형 세단이나 일반 SUV 모델들과 달리 카마로는 고위험군 수입 스포츠 쿠페로 분류되어 가입 장벽과 기본 보험 요율이 높은 편입니다. 특히 운전 경력이 짧거나 연령대가 낮은 경우, 종합 보험 가입 시 자차 담보를 포함하면 첫 해 연간 납부액이 300만 원을 가뿐히 넘어서기도 합니다.</p>
+        </div>
+      </div>
+
+      <h3>연간 고정 유지비 요약표 (평균 주행거리 10,000km 기준)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>비용 분류 항목</th>
+            <th>월평균 예상 비용</th>
+            <th>연간 누적 비용</th>
+            <th>비용 절감 팁 및 조언</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>자동차세 (연간 납부 기준)</td>
+            <td>약 133,510 원</td>
+            <td>1,602,120 원</td>
+            <td>매년 1월에 시행하는 세금 연납 신청을 활용하여 약 5%의 세액 할인을 제공받는 법이 유리합니다.</td>
+          </tr>
+          <tr>
+            <td>고급유 주유 요금 (연비 7.4km 가정)</td>
+            <td>약 191,440 원</td>
+            <td>2,297,290 원</td>
+            <td>온라인 주유 할인 신용카드 및 카드사 제휴 이벤트를 최대한 활용하여 리터당 적립 혜택을 챙깁니다.</td>
+          </tr>
+          <tr>
+            <td>자동차 보험료 (경력 5년 무사고 기준)</td>
+            <td>약 125,000 원</td>
+            <td>1,500,000 원</td>
+            <td>다이렉트 인터넷 가입 경로를 이용하고, 티맵 안전운전 특약 및 블랙박스 장착 할인을 적용합니다.</td>
+          </tr>
+          <tr>
+            <td>기타 소모품 및 정비 비용</td>
+            <td>약 50,000 원</td>
+            <td>600,000 원</td>
+            <td>엔진오일 자가 교환 패키지 상품이나 전문 사설 정비 업체를 발굴하여 고정 정비 비용을 낮춥니다.</td>
+          </tr>
+          <tr style="font-weight: bold; background-color: #fafbfd;">
+            <td>합산 예상 총비용</td>
+            <td>약 499,950 원</td>
+            <td>5,999,410 원</td>
+            <td>차량 감가상각과 세세한 소모품 수리비를 제외한 순수 고정 유지비이므로 여유 자금 배치가 필요합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="calculator-section">
+      <h2>카마로 연간 유지비 및 자동차세 실시간 계산기</h2>
+      <p>본인에게 맞는 운전 경력, 연령대, 예상 연간 주행거리를 설정하여 실시간으로 도출되는 비용 보고서를 확인해 보십시오. 인터넷 브라우저에서 바로 연산이 진행되므로 개인정보 유출 없이 투명하게 확인하실 수 있습니다.</p>
+      
+      <div class="calculator-wrapper">
+        <div class="form-group">
+          <label for="calc-model">카마로 엔진 세부 종류 선택</label>
+          <select id="calc-model" onchange="calculateCamaro()">
+            <option value="ss">더 뉴 카마로 SS (6.2L V8 자연흡기)</option>
+            <option value="v6">카마로 V6 (3.6L 자연흡기)</option>
+            <option value="turbo">해외 사양 카마로 터보 (2.0L 직렬 4기통)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="calc-age">가입자 기준 운전자 나이 및 경력 범위</label>
+          <select id="calc-age" onchange="calculateCamaro()">
+            <option value="30s">만 35세 이상 (경력 많음, 사고 없음)</option>
+            <option value="20s_late">만 26세 ~ 만 34세 (경력 보통)</option>
+            <option value="20s_early">만 21세 ~ 만 25세 (신규 가입 혹은 단기 경력)</option>
+            <option value="40s_plus">만 43세 이상 (가장 안정적인 요율 적용)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="calc-mileage">예상 연간 주행거리 (km 단위 입력)</label>
+          <input type="number" id="calc-mileage" value="10000" min="1000" max="50000" step="500" oninput="calculateCamaro()">
+        </div>
+
+        <div class="form-group">
+          <label for="calc-fuel-price">현재 기준 리터당 유가 (원 단위 입력)</label>
+          <input type="number" id="calc-fuel-price" value="1750" min="1000" max="3000" step="10" oninput="calculateCamaro()">
+        </div>
+
+        <button type="button" class="calc-btn" onclick="calculateCamaro()">유지비 정밀 계산 실행하기</button>
+
+        <div class="calc-results">
+          <div class="result-row">
+            <span>연간 고정 자동차세 :</span>
+            <strong id="res-tax">1,602,120 원</strong>
+          </div>
+          <div class="result-row">
+            <span>연간 예상 유류비 지출 :</span>
+            <strong id="res-fuel">2,364,860 원</strong>
+          </div>
+          <div class="result-row">
+            <span>예상 다이렉트 자동차 보험료 :</span>
+            <strong id="res-insurance">1,350,000 원</strong>
+          </div>
+          <div class="result-row total">
+            <span>합산 연간 유지 비용 총액 :</span>
+            <span id="res-total">5,316,980 원</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community-section">
+      <h2>국내 자동차 커뮤니티 및 주요 포털 사이트의 여론 분석</h2>
+      <p>대한민국의 수많은 운전자들이 모이는 온라인 소통 광장에서는 카마로라는 독보적인 장르에 대해 끊임없이 의견을 나누고 있습니다. 네이버 카페나 각종 동호회, 구글 검색을 통한 전문가 분석 글, 그리고 유명 유튜브 채널 시승 동영상 댓글을 종합해 보면 다음과 같은 명확한 사용자 장단점 피드백이 존재합니다.</p>
+      
+      <h3>국내 대형 자동차 커뮤니티 주요 피드백 키워드 요약</h3>
+      <ul>
+        <li><strong>보배드림 커뮤니티 반응</strong>: 카마로 가격 대에서 400마력이 넘는 8기통 자연흡기 마력을 즐길 수 있는 차량은 전무하다는 의견이 지배적입니다. 대배기량 머슬카 고유의 우렁찬 배기음과 감성이 압도적인 장점인 반면, 무시무시한 세금 폭탄과 시내 연비의 극악성은 단점으로 매번 언급됩니다.</li>
+        <li><strong>디시인사이드 차갤 여론</strong>: 젊은 연령층이 주를 이루는 만큼, 중고 시세 2,000만 원대에 진입한 구형 카마로 SS 매물을 구매하기 위해 소위 영혼까지 끌어모으는 가입 및 할부 설계 글이 자주 올라옵니다. 섣불리 무리하여 입문했다가 무거운 월 납입금과 기름값 감당을 못 하고 3개월 만에 매각했다는 씁쓸한 내돈내산 후기 사례들도 경고 메시지로 자주 인용됩니다.</li>
+        <li><strong>펨코 및 에펨코리아 자동차 게시판</strong>: 실질적이고 합리적인 가성비 비교 위주의 담론이 주를 이룹니다. 특히 라이벌 구도를 이루는 포드 머스탱 GT와의 세세한 옵션 차이점 분석, 마그네틱 서스펜션의 탁월한 코너링 억제 성능에 대한 기술적인 토론이 빈번하게 확인됩니다.</li>
+      </ul>
+
+      <p>다양한 트위터 피드, 인스타그램 인플루언서들의 세련된 연출 사진, 페이스북 자동차 페이지의 릴스 영상 속에서도 카마로는 남녀노소를 불문하고 강렬한 시각적 존재감을 뽐내는 스포츠카로 각인되어 있습니다. 특히 카카오톡 오픈채팅방이나 텔레그램 기반의 수입차 정보 소통망에서도 연식별 중고 매물 성지 좌표 정보가 수시로 공유될 만큼 관심의 크기는 여전히 뜨겁습니다.</p>
+    </section>
+
+    <section id="tips-section">
+      <h2>합리적인 카마로 구매 전략과 다이렉트 절약 방법</h2>
+      <p>카마로를 인생 첫 고성능 패밀리카 혹은 주말 펀카로 낙점하고 중고차 시장을 탐색하고 있다면, 차량 인도 순간부터 현금 흐름을 지키기 위한 고도의 가입 팁과 할인 전략을 수립해야 합니다. 신차 공급이 멈춘 시점이기에 중고차 전문 상사 및 온라인 거래소에서의 꼼꼼한 실차 상태 점검이 필수적입니다.</p>
+
+      <h3>1. 보험 가입 시 반드시 챙겨야 할 다이렉트 할인 제도</h3>
+      <p>매장 대리점 설계사를 통한 대면 계약보다는 개인이 인터넷 사이트에서 직접 진행하는 <strong>다이렉트 자동차 보험 비교</strong>를 진행해야 대략 15%에서 20% 이상의 기본 요금 절감 혜택을 손에 쥘 수 있습니다. 최근 토스나 네이버파이낸셜 등의 혁신 앱 플랫폼에서 제공하는 통합 비교 컨설팅 서비스를 이용하면, 본인의 신용 등급을 건드리지 않고도 실시간 최저가 순위표를 즉시 산출해 줍니다.</p>
+      <p>특히 고성능 전용 특약 제도를 적극 조율해 보시기 바랍니다. 예를 들어, 전방 충돌 방지 장치 및 차선 이탈 방지 센서가 순정으로 들어간 더 뉴 카마로 SS 사양의 경우 첨단 안전장치 할인 혜택을 추가로 신청하여 총액을 더 낮출 수 있습니다. 무사고 연차 수가 쌓였다면 블랙박스 장착 할인과 합쳐져 수십만 원의 고정비 감소 효과를 불러옵니다.</p>
+
+      <h3>2. 중고차 성지 및 할인 구매 좌표 확인 시 주의사항</h3>
+      <p>인터넷 광고판에 무분별하게 퍼져 있는 파격적인 조건, 지나치게 싼곳, 허위 매물 의심 좌표 등에 주의해야 합니다. 금융 캐피탈 한도 승인을 미끼로 비싼 이율의 맞춤형 장기 요금제 계약을 유도하는 전문 악덕 업체들의 수법에 휘말리지 않기 위해서는 검증된 대기업 인증 중고차 어플리케이션을 신뢰하는 것이 현명합니다. 정해진 계약 조건 이행 시 지급되는 사은품이나 주유 상품권, 소정의 현금지원 혜택을 제공하는 신뢰성 있는 이벤트를 선별적으로 응모하시기 바랍니다.</p>
+    </section>
+
+    <section id="faq-section" class="faq">
+      <h2>쉐보레 카마로 가격 및 세무 행정 자주 묻는 질문 FAQ</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <p class="faq-question">Q1. 카마로 SS는 정말 일반 가솔린(일반유) 주유 시 고장이 나나요?</p>
+          <p class="faq-answer">A. 카마로의 V8 6.2리터 고압축비 고성능 엔진은 제조사 권장 옥탄가 95 이상의 고급 휘발유 세팅에 최적화되어 있습니다. 일반 휘발유를 장기적으로 주유할 경우, 엔진 제어 유닛(ECU)이 점화 타이밍을 인위적으로 늦추어 출력 저하가 발생하며, 미세한 노킹 현상이 누적되어 장기적으로 엔진 실린더 내벽 및 밸브 시스템에 심각한 손상을 야기할 우려가 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-question">Q2. 사회초년생이 카마로 가격을 알아보고 감당하기에 평균적인 난이도가 어떠한가요?</p>
+          <p class="faq-answer">A. 중고 카마로 차체 가격 자체는 2,000만 원대 중반으로 매우 저렴해 보일 수 있으나, 만 20대 운전자 기준의 자동차세 및 수입차 특수 할증 보험 요율을 가산하면, 월 고정 유지 비용으로만 순수하게 60만 원에서 100만 원 이상의 현금이 소모됩니다. 따라서 소득 수준과 저축 흐름을 종합적으로 고려한 면밀한 지출 모의 계산을 선행하시는 것을 권장합니다.</p>
+        </div>
+        <div class="faq-item">
+          <p class="faq-question">Q3. 포드 머스탱과 카마로의 장단점 및 가장 뚜렷한 차이점은 무엇인가요?</p>
+          <p class="faq-answer">A. 포드 머스탱의 경우 대중적인 4기통 2.3 에코부스트 터보 트림과 고성능 8기통 5.0 GT 트림으로 선택 사양이 나뉩니다. 세금 절감을 원하면서 세련된 스포츠카 외관을 중시한다면 머스탱 2.3 터보가 합리적이며, 정통 V8 아메리칸 배기음과 뛰어난 트랙 서스펜션 주행 질감을 극대화하여 만끽하고 싶다면 상대적으로 배기량이 크고 가격 경쟁력이 훌륭한 카마로 SS를 추천합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult-section">
+      <h2>카마로 전문 금융 상담 및 1:1 맞춤 컨설팅 신청</h2>
+      <p>희망하시는 연식의 카마로 중고 매물 검색 지원부터, 가장 최적화된 저금리 할부 요금제 설계, 다이렉트 자동차 보험 할인 조합 비교까지 금융 전문가가 신속하게 맞춤 상담 서비스를 지원해 드립니다.</p>
+      
+      <form class="contact-form" action="#" method="POST" onsubmit="alert('상담 신청이 접수되었습니다. 담당 전문가가 빠른 시간 내에 연락드리겠습니다.'); return false;">
+        <div class="form-group">
+          <label for="usr-name">이름 및 신청자명</label>
+          <input type="text" id="usr-name" placeholder="예: 홍길동" required>
+        </div>
+        <div class="form-group">
+          <label for="usr-tel">연락 가능한 휴대전화 번호</label>
+          <input type="tel" id="usr-tel" placeholder="010-0000-0000 형식" pattern="[0-9]{3}-[0-9]{3,4}-[0-9]{4}" required>
+        </div>
+        <div class="form-group">
+          <label for="usr-model">구매 관심 모델 범위</label>
+          <select id="usr-model">
+            <option value="6g-new">6세대 더 뉴 카마로 SS (2019년 이후)</option>
+            <option value="6g-old">6세대 올 뉴 카마로 SS (2016~2018년)</option>
+            <option value="5g">5세대 카마로 V6 및 기타 수입 사양</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="usr-finance">선호하는 구매 대금 지불 형태</label>
+          <select id="usr-finance">
+            <option value="cash">전액 현금 일시불 및 일부 카드 복합</option>
+            <option value="loan">중고 금융사 할부 설계 지원 신청</option>
+            <option value="lease">개인 혹은 법인 맞춤형 리스 컨설팅</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="usr-memo">추가 문의 사항 및 특이 요청 내역</label>
+          <input type="text" id="usr-memo" placeholder="희망 주행거리 범위, 선호 색상 또는 특별히 희망하는 제휴 혜택 등이 있다면 간략히 기술해 주세요.">
+        </div>
+        <div class="form-group full-width" style="margin-top: 10px;">
+          <button type="submit" class="calc-btn">카마로 유지비 상담 및 견적 확인 서비스 신청하기</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  
+  <script>
+    // 카마로 연간 유지비 실시간 자바스크립트 연산 시스템
+    function calculateCamaro() {
+      const model = document.getElementById('calc-model').value;
+      const age = document.getElementById('calc-age').value;
+      const mileage = parseFloat(document.getElementById('calc-mileage').value) || 0;
+      const fuelPrice = parseFloat(document.getElementById('calc-fuel-price').value) || 0;
+
+      let tax = 0;
+      let fuelEfficiency = 7.4;
+      let baseInsurance = 1800000;
+
+      // 1. 모델별 자동차세 및 공인연비 세팅
+      if (model === 'ss') {
+        tax = 1602120; // 6,162cc 기준 세금
+        fuelEfficiency = 7.4;
+      } else if (model === 'v6') {
+        tax = 926640; // 3,564cc 기준 세금
+        fuelEfficiency = 9.0;
+      } else if (model === 'turbo') {
+        tax = 519480; // 1,998cc 기준 세금
+        fuelEfficiency = 10.5;
+      }
+
+      // 2. 가입 연령대 비율에 따른 스포츠카 할증율 가산
+      let ageFactor = 1.0;
+      if (age === '30s') {
+        ageFactor = 0.85; // 연륜 및 경력 누적 할인 적용
+      } else if (age === '20s_late') {
+        ageFactor = 1.35; // 고위험 연령 진입 단계 할증
+      } else if (age === '20s_early') {
+        ageFactor = 2.45; // 최초 고출력 스포츠카 구매 시 가혹 할증 적용
+      } else if (age === '40s_plus') {
+        ageFactor = 0.70; // 부부한정 또는 가족 한정 조합 할인 상정
+      }
+
+      // 3. 누적 연산 공식 적용
+      const fuelCost = Math.round((mileage / fuelEfficiency) * fuelPrice);
+      const insuranceCost = Math.round(baseInsurance * ageFactor);
+      const totalCost = tax + fuelCost + insuranceCost;
+
+      // 4. 결과를 HTML 브라우저 단에 업데이트 출력
+      document.getElementById('res-tax').innerText = tax.toLocaleString() + ' 원';
+      document.getElementById('res-fuel').innerText = fuelCost.toLocaleString() + ' 원';
+      document.getElementById('res-insurance').innerText = insuranceCost.toLocaleString() + ' 원';
+      document.getElementById('res-total').innerText = totalCost.toLocaleString() + ' 원';
+    }
+
+    // 브라우저 로딩 완료 시 1회 기본 연산 처리 작동
+    window.onload = function() {
+      calculateCamaro();
+    }
+  </script>
+  
